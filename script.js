@@ -1,11 +1,8 @@
-// Tracks the total number of seconds elapsed
-let secoundCounted = 0;
+let secoundCounted = 0; // Tracks the total number of seconds elapsed
 
-// Stores the interval ID returned by setInterval (used to clear the interval later)
-let intervel = null;
+let intervel = null; // Stores the interval ID returned by setInterval (used to clear the interval later)
 
-// Reference to the DOM element that displays the time
-const clock = document.getElementById("time");
+const clock = document.getElementById("time"); // Reference to the DOM element that displays the time
 
 // Formats a number to always have 2 digits with leading zero (e.g., 5 becomes "05")
 function padStart(value) {
@@ -27,11 +24,9 @@ function timer() {
 
 // Starts the timer
 function startClock() {
-  // Stop any existing interval to prevent multiple timers running
-  if (intervel) stopClock();
+  if (intervel) stopClock(); // Stop any existing interval to prevent multiple timers running
 
-  // Set up an interval that calls timer() every 1000ms (1 second)
-  intervel = setInterval(timer, 1000);
+  intervel = setInterval(timer, 1000); // Set up an interval that calls timer() every 1000ms (1 second)
 }
 
 // Stops the timer by clearing the interval
@@ -41,8 +36,6 @@ function stopClock() {
 // Resets the timer to zero
 function resetClock() {
   stopClock();
-  // Reset the counter to 0
-  secoundCounted = 0;
-  // Update the display to show 00:00
-  timeValueUpdate();
+  secoundCounted = 0; // Reset the counter to 0
+  timeValueUpdate(); // Update the display to show 00:00
 }
